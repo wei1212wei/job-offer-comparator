@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>Free 2027 Job Offer &amp; Total Compensation Comparison Calculator (Salary, Tax &amp; Commute)</title>
+  <meta name="description" content="Compare Current Job vs Offer A vs Offer B side-by-side. Factor in base salary, bonus, equity, taxes, commute hours, and commute cost to reveal your true net hourly rate — 100% browser-local with 1-click counter-offer email generator." />
+  <link rel="canonical" href="https://wei1212wei.github.io/job-offer-comparator/" />
+  <meta property="og:title" content="Free 2027 Job Offer &amp; Total Comp Comparison Calculator" />
+  <meta property="og:description" content="Does a higher on-site salary actually beat a remote offer after taxes and 350+ hours of commuting? Compare up to 3 offers locally in seconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/job-offer-comparator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 Job Offer & Total Compensation Comparison Calculator",
+    "url": "https://wei1212wei.github.io/job-offer-comparator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#14b8a6; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1220px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1220px; margin:0 auto; padding:24px 16px 60px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.4vw,33px); }
+    .sub { margin:0 0 18px; color:var(--muted); max-width:840px; font-size:15px; }
+    .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:18px; }
+    select, input[type="number"], input[type="text"], textarea { background:#0f172a; color:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-size:13.5px; font-family:inherit; width:100%; margin-top:3px; }
+    .offers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+    @media (max-width:960px) { .offers-grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; position:relative; }
+    .panel.winner { border:2px solid var(--accent); box-shadow:0 0 0 1px rgba(20,184,166,0.3); }
+    .win-pill { display:none; position:absolute; top:12px; right:14px; background:var(--accent); color:#042f2e; font-size:11px; font-weight:900; padding:3px 9px; border-radius:999px; }
+    .panel.winner .win-pill { display:inline-block; }
+    .panel h2 { margin:0 0 10px; font-size:16px; color:#5eead4; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    label.f { display:block; font-size:11.5px; font-weight:700; color:#cbd5e1; margin-top:8px; }
+    .res-box { margin-top:14px; padding-top:12px; border-top:1px solid #1e293b; }
+    .res-hero { font-size:26px; font-weight:900; color:#5eead4; }
+    .res-lbl { font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; }
+    table.mini { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+    table.mini td { padding:5px 0; border-bottom:1px solid #1e293b; }
+    table.mini td:last-child { text-align:right; font-weight:700; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-teal { background:var(--accent); color:#042f2e; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#0f172a; color:#e2e8f0; border-color:var(--border); }
+    .cta { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; margin-top:18px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:16px; }
+    .cta p { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; }
+    footer { margin-top:32px; padding-top:16px; border-top:1px solid #1e293b; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Studio · Free Zero-Backend Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All Free Tools</a>
+        <a href="https://wei1212wei.github.io/job-offer-comparator/" class="active">⚖️ Job Offer Calc</a>
+        <a href="https://wei1212wei.github.io/freelance-rate-calculator/">💰 Rate &amp; Tax</a>
+        <a href="https://wei1212wei.github.io/tw-year-end-calc/">🧧 TW Year-End</a>
+        <a href="https://wei1212wei.github.io/llm-token-cost-calculator/">🔢 LLM Cost</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="badge">100% Browser-Local · Zero Sign-Up · 2027 Career Move Formula</div>
+    <h1>2027 Job Offer &amp; Total Compensation Comparator</h1>
+    <p class="sub">A higher nominal salary often pays <em>less</em> per hour once extra commute hours, transit costs, longer weeks, and taxes are factored in. Compare your Current Job against two new offers side-by-side — nothing leaves your browser.</p>
+
+    <div class="bar">
+      <label style="font-size:13px;font-weight:700;color:#cbd5e1;">Currency:
+        <select id="currency" style="width:auto;display:inline-block;margin-left:6px;"></select>
+      </label>
+      <button type="button" class="btn btn-outline" id="presetUsBtn">Load US Tech Example ($)</button>
+      <button type="button" class="btn btn-outline" id="presetTwBtn">載入台灣轉職範例 (NT$)</button>
+    </div>
+
+    <section class="offers-grid" id="offersGrid"></section>
+
+    <section class="panel" style="margin-bottom:16px;">
+      <h2>1-Click Counter-Offer Negotiation Email</h2>
+      <div class="row2" style="grid-template-columns:repeat(4,1fr);">
+        <label class="f">Recruiter / Manager <input type="text" id="negRecruiter" value="Hiring Team" /></label>
+        <label class="f">Company <input type="text" id="negCompany" value="Orbit Labs" /></label>
+        <label class="f">Offered Base <input type="number" id="negCurrent" value="110000" min="0" step="1000" /></label>
+        <label class="f">Target Base <input type="number" id="negTarget" value="122000" min="0" step="1000" /></label>
+      </div>
+      <textarea id="negEmail" rows="10" readonly style="margin-top:10px;"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-teal" id="copyNegBtn">📋 Copy Counter-Offer Email</button>
+        <span id="copyStatus" style="font-size:13px;color:#5eead4;align-self:center;"></span>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h3>🚀 Switching Jobs or Going Freelance in 2027?</h3>
+      <p>Grab our editable Word &amp; Excel toolkits — <strong>25% off with code LAUNCH25 ($3.75 one-time, zero subscriptions)</strong>: Taiwan 2027 Year-End Bonus, Resignation &amp; Budget Kit (繁中 Word/Excel), or our Global Freelance Get-Paid-Fast Kit (EN Word/Excel).</p>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/tw-2027-career-reset/LAUNCH25" target="_blank" rel="noopener">🇹🇼 2027 台灣轉職＆年終存錢包 ($3.75 / 約 NT$124)</a>
+        <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/freelance-fast-pay/LAUNCH25" target="_blank" rel="noopener">💼 Freelance Get-Paid-Fast Kit ($3.75)</a>
+        <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 Free $0+ Starter Pack</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>100% Client-Side &amp; Open Source (MIT) · Practical planning estimate, not formal tax or financial advice.</span>
+      <span><a href="https://github.com/wei1212wei/job-offer-comparator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 16 Free Tools</a></span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { CURRENCIES, formatMoney, compareOffers, buildCounterEmail } from './calc.js';
+
+    const $ = (id) => document.getElementById(id);
+
+    Object.keys(CURRENCIES).forEach((code) => {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = `${code} (${CURRENCIES[code].symbol})`;
+      $('currency').appendChild(opt);
+    });
+
+    const US_PRESET = [
+      { label: 'Current Job (Hybrid)', baseSalary: 105000, bonusPct: 8, annualEquity: 5000, signOnBonus: 0, taxPct: 26, workHoursPerWeek: 42, paidDaysOff: 15, commuteDaysPerWeek: 3, commuteMinsRoundTrip: 70, commuteCostPerDay: 14 },
+      { label: 'Offer A (On-Site)', baseSalary: 122000, bonusPct: 10, annualEquity: 10000, signOnBonus: 5000, taxPct: 28, workHoursPerWeek: 46, paidDaysOff: 12, commuteDaysPerWeek: 5, commuteMinsRoundTrip: 90, commuteCostPerDay: 18 },
+      { label: 'Offer B (Remote)', baseSalary: 114000, bonusPct: 10, annualEquity: 12000, signOnBonus: 8000, taxPct: 27, workHoursPerWeek: 40, paidDaysOff: 18, commuteDaysPerWeek: 0, commuteMinsRoundTrip: 0, commuteCostPerDay: 0 }
+    ];
+
+    const TW_PRESET = [
+      { label: '目前現職（進公司）', baseSalary: 780000, bonusPct: 16, annualEquity: 0, signOnBonus: 0, taxPct: 8, workHoursPerWeek: 44, paidDaysOff: 14, commuteDaysPerWeek: 5, commuteMinsRoundTrip: 70, commuteCostPerDay: 120 },
+      { label: '新 Offer A（混合辦公）', baseSalary: 920000, bonusPct: 15, annualEquity: 0, signOnBonus: 40000, taxPct: 10, workHoursPerWeek: 42, paidDaysOff: 10, commuteDaysPerWeek: 2, commuteMinsRoundTrip: 60, commuteCostPerDay: 120 },
+      { label: '新 Offer B（全遠端）', baseSalary: 880000, bonusPct: 10, annualEquity: 0, signOnBonus: 0, taxPct: 9, workHoursPerWeek: 40, paidDaysOff: 15, commuteDaysPerWeek: 0, commuteMinsRoundTrip: 0, commuteCostPerDay: 0 }
+    ];
+
+    let offers = US_PRESET.map((o) => ({ ...o }));
+
+    const FIELDS = [
+      ['baseSalary', 'Annual Base Salary', 1000],
+      ['bonusPct', 'Target Bonus (%)', 1],
+      ['annualEquity', 'Annual Equity / RSU', 1000],
+      ['signOnBonus', 'Year-1 Sign-On', 1000],
+      ['taxPct', 'Effective Tax (%)', 1],
+      ['workHoursPerWeek', 'Work Hours / Week', 1],
+      ['paidDaysOff', 'Paid Days Off / Yr', 1],
+      ['commuteDaysPerWeek', 'Commute Days / Wk', 1],
+      ['commuteMinsRoundTrip', 'Round-Trip Mins', 5],
+      ['commuteCostPerDay', 'Commute Cost / Day', 1]
+    ];
+
+    function buildCards() {
+      const grid = $('offersGrid');
+      grid.replaceChildren();
+      offers.forEach((offer, idx) => {
+        const card = document.createElement('div');
+        card.className = 'panel';
+        card.id = `card-${idx}`;
+
+        const pill = document.createElement('span');
+        pill.className = 'win-pill';
+        pill.textContent = 'BEST TRUE HOURLY';
+        card.appendChild(pill);
+
+        const h2 = document.createElement('h2');
+        h2.textContent = `Role #${idx + 1}`;
+        card.appendChild(h2);
+
+        const lblTitle = document.createElement('label');
+        lblTitle.className = 'f';
+        lblTitle.textContent = 'Role / Offer Label';
+        const inpTitle = document.createElement('input');
+        inpTitle.type = 'text';
+        inpTitle.value = offer.label;
+        inpTitle.addEventListener('input', () => { offers[idx].label = inpTitle.value; update(); });
+        lblTitle.appendChild(inpTitle);
+        card.appendChild(lblTitle);
+
+        const rowGrid = document.createElement('div');
+        rowGrid.className = 'row2';
+        FIELDS.forEach(([key, text, step]) => {
+          const l = document.createElement('label');
+          l.className = 'f';
+          l.textContent = text;
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.min = '0';
+          inp.step = String(step);
+          inp.value = offer[key];
+          inp.addEventListener('input', () => { offers[idx][key] = Number(inp.value) || 0; update(); });
+          l.appendChild(inp);
+          rowGrid.appendChild(l);
+        });
+        card.appendChild(rowGrid);
+
+        const resBox = document.createElement('div');
+        resBox.className = 'res-box';
+        resBox.id = `res-${idx}`;
+        card.appendChild(resBox);
+        grid.appendChild(card);
+      });
+    }
+
+    function update() {
+      const cur = $('currency').value;
+      const { results, bestIndex } = compareOffers(offers);
+      results.forEach((r, idx) => {
+        const card = $(`card-${idx}`);
+        card.classList.toggle('winner', idx === bestIndex);
+        const box = $(`res-${idx}`);
+        box.replaceChildren();
+
+        const lbl = document.createElement('div');
+        lbl.className = 'res-lbl';
+        lbl.textContent = 'True Net Hourly (After Tax & Commute)';
+        const hero = document.createElement('div');
+        hero.className = 'res-hero';
+        hero.textContent = `${formatMoney(r.trueNetHourly, cur, 2)} / hr`;
+
+        const tbl = document.createElement('table');
+        tbl.className = 'mini';
+        const rows = [
+          ['Recurring Gross / Yr', formatMoney(r.grossRecurring, cur, 0)],
+          ['Year-1 Gross (w/ Sign-On)', formatMoney(r.grossYear1, cur, 0)],
+          ['Net After Tax & Commute', formatMoney(r.netAfterCommute, cur, 0)],
+          ['Annual Commute Time', `${r.commuteHoursAnnual.toLocaleString()} hrs`],
+          ['Annual Commute Cost', formatMoney(r.commuteCostAnnual, cur, 0)]
+        ];
+        rows.forEach(([k, v]) => {
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td'); td1.textContent = k;
+          const td2 = document.createElement('td'); td2.textContent = v;
+          tr.append(td1, td2);
+          tbl.appendChild(tr);
+        });
+        box.append(lbl, hero, tbl);
+      });
+      updateEmail();
+    }
+
+    function updateEmail() {
+      $('negEmail').value = buildCounterEmail({
+        recruiterName: $('negRecruiter').value,
+        companyName: $('negCompany').value,
+        currentOfferBase: $('negCurrent').value,
+        targetBase: $('negTarget').value,
+        currency: $('currency').value
+      });
+    }
+
+    $('currency').addEventListener('change', update);
+    $('presetUsBtn').addEventListener('click', () => {
+      $('currency').value = 'USD';
+      offers = US_PRESET.map((o) => ({ ...o }));
+      $('negCurrent').value = 114000;
+      $('negTarget').value = 125000;
+      buildCards();
+      update();
+    });
+    $('presetTwBtn').addEventListener('click', () => {
+      $('currency').value = 'TWD';
+      offers = TW_PRESET.map((o) => ({ ...o }));
+      $('negCurrent').value = 880000;
+      $('negTarget').value = 960000;
+      buildCards();
+      update();
+    });
+    ['negRecruiter', 'negCompany', 'negCurrent', 'negTarget'].forEach((id) => $(id).addEventListener('input', updateEmail));
+    $('copyNegBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('negEmail').value);
+        $('copyStatus').textContent = 'Copied to clipboard!';
+      } catch {
+        $('copyStatus').textContent = 'Select and copy manually.';
+      }
+      setTimeout(() => { $('copyStatus').textContent = ''; }, 2400);
+    });
+
+    buildCards();
+    update();
+  </script>
+</body>
+</html>

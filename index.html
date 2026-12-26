@@ -14,12 +14,29 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "2027 Job Offer & Total Compensation Comparison Calculator",
-    "url": "https://wei1212wei.github.io/job-offer-comparator/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 Job Offer & Total Compensation Comparison Calculator",
+        "url": "https://wei1212wei.github.io/job-offer-comparator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you compare a remote job offer against a higher-paying on-site offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subtract annual commuting costs from after-tax total compensation and divide by total working plus commuting hours to find your true net hourly rate."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <style>
@@ -66,9 +83,9 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <strong>LocalFirst Indie Studio · 24 Free Zero-Backend Tools</strong>
+      <strong>LocalFirst Indie Studio · 30 Free Zero-Backend Tools</strong>
       <nav>
-        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 24 Tools</a>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 30 Tools</a>
         <a href="https://wei1212wei.github.io/job-offer-comparator/" class="active">⚖️ Job Offer Calc</a>
         <a href="https://wei1212wei.github.io/freelance-1099-tax-calc/">🧾 1099 Tax</a>
         <a href="https://wei1212wei.github.io/freelance-rate-calculator/">💰 Rate Calc</a>
@@ -79,7 +96,7 @@
   </div>
 
   <div class="wrap">
-    <div class="badge">100% Browser-Local · Zero Sign-Up · 2027 Career Move Formula</div>
+    <div class="badge">100% Browser-Local · Zero Sign-Up · 2027 Career Move Formula</div><a href="https://weiwave3.gumroad.com/l/freelance-fast-pay/LAUNCH25" target="_blank" rel="noopener" style="display:inline-block;background:rgba(251,191,36,0.14);color:#fde68a;border:1px solid rgba(251,191,36,0.45);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;text-decoration:none;margin-left:8px;margin-bottom:10px;">💼 Freelance / Career Toolkit ($3.75 w/ LAUNCH25) →</a>
     <h1>2027 Job Offer &amp; Total Compensation Comparator</h1>
     <p class="sub">A higher nominal salary often pays <em>less</em> per hour once extra commute hours, transit costs, longer weeks, and taxes are factored in. Compare your Current Job against two new offers side-by-side — nothing leaves your browser.</p>
 
@@ -120,7 +137,7 @@
 
     <footer>
       <span>100% Client-Side &amp; Open Source (MIT) · Practical planning estimate, not formal tax or financial advice.</span>
-      <span><a href="https://github.com/wei1212wei/job-offer-comparator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 16 Free Tools</a></span>
+      <span><a href="https://github.com/wei1212wei/job-offer-comparator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 30 Free Tools</a></span>
     </footer>
   </div>
 
